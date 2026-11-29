@@ -2,7 +2,7 @@
 
 All notable changes to the Keyboard Macro Bata extension will be documented in this file.
 
-### [Unreleased]
+### [0.14.42] - 2026-11-30
 - Update:
   - Updated default keybindings wrappers based on VS Code 1.144.0. [#799](https://github.com/tshino/vscode-kb-macro/pull/799)
   - Updated default keybindings wrappers based on VS Code 1.145.2. [#805](https://github.com/tshino/vscode-kb-macro/pull/805)
