@@ -1,4 +1,4 @@
-// Default Keybindings of Visual Studio Code 1.149.0 for Windows
+// Default Keybindings of Visual Studio Code 1.150.0 for Windows
 // Override key bindings by placing them into your key bindings file.
 [
 { "key": "escape escape",         "command": "workbench.action.exitZenMode",
@@ -154,6 +154,8 @@
                                      "when": "chatCursorAtTop && inChatInput && !quickChatHasFocus" },
 { "key": "ctrl+up",               "command": "chat.action.focus",
                                      "when": "inChatInput && isLinux && !quickChatHasFocus || inChatInput && isWindows && !quickChatHasFocus" },
+{ "key": "escape",                "command": "chat.models.action.clearSearchResults",
+                                     "when": "inModelsEditor && inModelsSearch" },
 { "key": "shift+escape",          "command": "closeBreakpointWidget",
                                      "when": "breakpointWidgetVisible && textInputFocus" },
 { "key": "escape",                "command": "closeBreakpointWidget",
@@ -1361,8 +1363,6 @@
                                      "when": "chatIsEnabled && hasSpeechProvider && inChatInput && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress || chatIsEnabled && hasSpeechProvider && inlineChatFocused && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress" },
 { "key": "ctrl+i",                "command": "workbench.action.chat.stopListeningAndSubmit",
                                      "when": "inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view'" },
-{ "key": "ctrl+shift+alt+m",      "command": "workbench.action.chat.toggleAgentsMode",
-                                     "when": "chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled" },
 { "key": "alt+c",                 "command": "workbench.action.chat.toggleFindCaseSensitive",
                                      "when": "chatFindWidgetVisible" },
 { "key": "alt+r",                 "command": "workbench.action.chat.toggleFindRegex",
@@ -2004,7 +2004,7 @@
 { "key": "f2",                    "command": "renameFile",
                                      "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus" },
 { "key": "escape",                "command": "workbench.action.closeModalEditor",
-                                     "when": "editorPartModal && !editorFocus && !listFocus" },
+                                     "when": "editorPartModal && !editorFocus && !inQuickInput && !listFocus" },
 { "key": "f5",                    "command": "workbench.action.debug.continue",
                                      "when": "debugState == 'stopped'" },
 { "key": "f11",                   "command": "workbench.action.debug.stepInto",
@@ -2015,6 +2015,10 @@
                                      "when": "editorPartModal && editorPartModalNavigation" },
 { "key": "escape",                "command": "imageCarousel.cancelMarkUp",
                                      "when": "imageCarouselMarkingUp" },
+{ "key": "escape",                "command": "modelRouterForm.keepChanges",
+                                     "when": "modelRouterFormChanged" },
+{ "key": "escape",                "command": "sessions.workspaceEditor.hideColors",
+                                     "when": "sessionWorkspaceEditorColorsVisible" },
 { "key": "shift+escape",          "command": "closeReferenceSearch",
                                      "when": "editorTextFocus && referenceSearchVisible && !config.editor.stablePeek || referenceSearchVisible && !config.editor.stablePeek && !inputFocus" },
 { "key": "escape",                "command": "closeReferenceSearch",
@@ -2369,6 +2373,7 @@
 // - agentSessions.filter.toggleExclude:agent-host-claude.agentsessionsviewerfiltersubmenu
 // - agentSessions.filter.toggleExclude:agent-host-codex.agentsessionsviewerfiltersubmenu
 // - agentSessions.filter.toggleExclude:agent-host-copilotcli.agentsessionsviewerfiltersubmenu
+// - agentSessions.filter.toggleExclude:copilot-cloud-agent.agentsessionsviewerfiltersubmenu
 // - agentSessions.filter.toggleExclude:local.agentsessionsviewerfiltersubmenu
 // - agentSessions.filter.toggleExcludeArchived.agentsessionsviewerfiltersubmenu
 // - agentSessions.filter.toggleExcludeAutomation.agentsessionsviewerfiltersubmenu
@@ -2424,7 +2429,6 @@
 // - chat.internal.explain
 // - chat.internal.fix
 // - chat.internal.review
-// - chat.models.action.clearSearchResults
 // - chat.openFileSnapshot
 // - chat.openFileUpdatedBySnapshot
 // - chat.pet.blobby
@@ -3296,8 +3300,19 @@
 // - selectLastSuggestion
 // - sessions.chat.disableSessionStorageCleanupSuggestions
 // - sessions.chat.manageAgentSessionWorktrees
+// - sessions.drafts.open
 // - sessions.groups.edit
 // - sessions.groups.new
+// - sessions.inbox.editPriorities
+// - sessions.inbox.hidePrioritiesHint
+// - sessions.openOnMobile
+// - sessions.openOnWeb
+// - sessions.ports.copyAddress
+// - sessions.ports.forward
+// - sessions.ports.openInBrowser
+// - sessions.ports.refresh
+// - sessions.ports.stopForwarding
+// - sessions.shareThisComputerAsGitHubEnvironment
 // - sessions.tunnelHost.toggleSharing
 // - sessions.workspaces.edit
 // - sessions.workspaces.new
@@ -3474,6 +3489,7 @@
 // - workbench.action.browser.setUserAgent
 // - workbench.action.browser.toggleDeviceEmulation
 // - workbench.action.browser.toggleMobileEmulation
+// - workbench.action.chat.addDecisionToModelRoute
 // - workbench.action.chat.addDynamicVariable
 // - workbench.action.chat.addPluginMarketplace
 // - workbench.action.chat.addToChatAction
@@ -3504,6 +3520,7 @@
 // - workbench.action.chat.chatSessionPrimaryPicker
 // - workbench.action.chat.clearHistory
 // - workbench.action.chat.clearInputHistory
+// - workbench.action.chat.cloudSandbox.selectRepository
 // - workbench.action.chat.cloudSandbox.showStartupErrorDetails
 // - workbench.action.chat.compactAgentHostConversation
 // - workbench.action.chat.configure.customagents
@@ -3535,6 +3552,7 @@
 // - workbench.action.chat.discardCompareEdits
 // - workbench.action.chat.dismissTip
 // - workbench.action.chat.dismissTipToolbar
+// - workbench.action.chat.editDecisionModelRouter
 // - workbench.action.chat.editPendingRequest
 // - workbench.action.chat.editToolApproval
 // - workbench.action.chat.executeHandoff
@@ -3607,6 +3625,7 @@
 // - workbench.action.chat.openAgentHostPermissionModePicker
 // - workbench.action.chat.openAgentHostSettings
 // - workbench.action.chat.openAgentSessionSettings
+// - workbench.action.chat.openAsk
 // - workbench.action.chat.openCompareBlockInDiffEditor
 // - workbench.action.chat.openCopilotCliStateFile
 // - workbench.action.chat.openDelegationPicker
@@ -3621,6 +3640,8 @@
 // - workbench.action.chat.openNewChatSessionInPlace.agent-host-claude
 // - workbench.action.chat.openNewChatSessionInPlace.agent-host-codex
 // - workbench.action.chat.openNewChatSessionInPlace.agent-host-copilotcli
+// - workbench.action.chat.openNewChatSessionInPlace.cloud-sandbox
+// - workbench.action.chat.openNewChatSessionInPlace.cloud-sandbox-task
 // - workbench.action.chat.openNewChatSessionInPlace.local
 // - workbench.action.chat.openNewSessionEditor.agent-host-copilotcli
 // - workbench.action.chat.openNewSessionSidebar.agent-host-copilotcli
@@ -3650,6 +3671,7 @@
 // - workbench.action.chat.removePendingRequest
 // - workbench.action.chat.removeTrustedCA
 // - workbench.action.chat.reportIssueForBug
+// - workbench.action.chat.resetConnectorSuggestions
 // - workbench.action.chat.resetDismissedTips
 // - workbench.action.chat.resetGrowthSession
 // - workbench.action.chat.resetPermissionWarningDialogs
@@ -3697,6 +3719,7 @@
 // - workbench.action.chat.triggerSetupForceSignIn
 // - workbench.action.chat.triggerSetupFromAccounts
 // - workbench.action.chat.triggerSetupSupportAnonymousAction
+// - workbench.action.chat.turnOnComputerUse
 // - workbench.action.chat.undoEdit
 // - workbench.action.chat.upgradePlan
 // - workbench.action.chat.viewMode.compact
@@ -3717,6 +3740,15 @@
 // - workbench.action.chat.voiceInputMode.simulate.walkthrough.handsFree
 // - workbench.action.chat.voiceInputMode.simulate.walkthrough.keyboardHold
 // - workbench.action.chatEditor.newChat
+// - workbench.action.chatWindow.resetLayout
+// - workbench.action.chatWindow.showChatOnly
+// - workbench.action.chatWindow.showEditorAboveChat
+// - workbench.action.chatWindow.showEditorOnly
+// - workbench.action.chatWindow.showSideBySide
+// - workbench.action.chatWindow.toggleArrangement
+// - workbench.action.chatWindow.toggleChat
+// - workbench.action.chatWindow.toggleConversation
+// - workbench.action.chatWindow.toggleEditor
 // - workbench.action.clearCommandHistory
 // - workbench.action.clearEditorHistory
 // - workbench.action.clearEditorHistoryWithoutConfirm
@@ -3771,6 +3803,7 @@
 // - workbench.action.decreaseViewHeight
 // - workbench.action.decreaseViewSize
 // - workbench.action.decreaseViewWidth
+// - workbench.action.deleteLayout
 // - workbench.action.disableCompactAuxiliaryWindow
 // - workbench.action.disableWindowAlwaysOnTop
 // - workbench.action.download
@@ -3920,6 +3953,7 @@
 // - workbench.action.newGroupBelow
 // - workbench.action.newGroupLeft
 // - workbench.action.newGroupRight
+// - workbench.action.newLayout
 // - workbench.action.nextAuxiliaryBarView
 // - workbench.action.nextPanelView
 // - workbench.action.nextSideBarView
@@ -3992,7 +4026,6 @@
 // - workbench.action.output.show.agenthost
 // - workbench.action.output.show.exthost
 // - workbench.action.output.show.main
-// - workbench.action.output.show.mcpGateway
 // - workbench.action.output.show.remoteTunnelService
 // - workbench.action.output.show.rendererLog
 // - workbench.action.output.show.shared
@@ -4037,6 +4070,7 @@
 // - workbench.action.removeDynamicAuthenticationProviders
 // - workbench.action.removeLargeStorageDatabaseEntries
 // - workbench.action.removeRootFolder
+// - workbench.action.renameLayout
 // - workbench.action.reopenTextEditor
 // - workbench.action.reopenWithEditor
 // - workbench.action.reportPerformanceIssueUsingReporter
@@ -4048,6 +4082,7 @@
 // - workbench.action.revealUserDataFolder
 // - workbench.action.revertAndCloseActiveEditor
 // - workbench.action.saveActiveLogOutputAs
+// - workbench.action.saveLayout
 // - workbench.action.saveWorkspaceAs
 // - workbench.action.selectIconTheme
 // - workbench.action.selectProductIconTheme
@@ -4061,6 +4096,7 @@
 // - workbench.action.setNotificationsPosition.topRight
 // - workbench.action.showAboutDialog
 // - workbench.action.showAgentSessionsQuickAccess
+// - workbench.action.showAiToolUsageProfile
 // - workbench.action.showAllEditorsByMostRecentlyUsed
 // - workbench.action.showCommandsQuickAccess
 // - workbench.action.showContentTracing
@@ -4092,6 +4128,8 @@
 // - workbench.action.startTracing
 // - workbench.action.stopTracing
 // - workbench.action.switchFolderLocation
+// - workbench.action.switchLayout
+// - workbench.action.switchToDefaultLayout
 // - workbench.action.switchToMainWindow
 // - workbench.action.switchWindow
 // - workbench.action.syncAccountPolicy
@@ -4278,6 +4316,7 @@
 // - workbench.command.new.prompt
 // - workbench.command.new.skill
 // - workbench.command.new.untitled.prompt
+// - workbench.debug.action.addDebugSessionToChat
 // - workbench.debug.action.addScopeToChat
 // - workbench.debug.action.addVariableToChat
 // - workbench.debug.action.addWatchExpressionToChat
@@ -4477,6 +4516,7 @@
 // - workbench.panel.repl.view.removeView
 // - workbench.panel.repl.view.resetViewLocation
 // - workbench.panel.repl.view.toggleVisibility
+// - workbench.panel.sessionPortsContainer.resetViewContainerLocation
 // - workbench.panel.testResults.resetViewContainerLocation
 // - workbench.panel.testResults.view.focus
 // - workbench.panel.testResults.view.resetViewLocation
@@ -4575,6 +4615,8 @@
 // - workbench.view.search.resetViewContainerLocation
 // - workbench.view.search.resetViewLocation
 // - workbench.view.search.toggleVisibility
+// - workbench.view.sessionPorts.focus
+// - workbench.view.sessionPorts.resetViewLocation
 // - workbench.view.sync
 // - workbench.view.sync.resetViewContainerLocation
 // - workbench.view.testCoverage.focus

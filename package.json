@@ -400,7 +400,7 @@
 				"args": {
 					"command": "chat.models.action.clearSearchResults"
 				},
-				"when": "kb-macro.active && isLinux && inModelsEditor && inModelsSearch"
+				"when": "kb-macro.active && isWindows && inModelsEditor && inModelsSearch"
 			},
 			{
 				"key": "escape",
@@ -899,7 +899,7 @@
 				"args": {
 					"command": "workbench.action.closeModalEditor"
 				},
-				"when": "kb-macro.active && editorPartModal && !editorFocus && !listFocus"
+				"when": "kb-macro.active && editorPartModal && !editorFocus && !inQuickInput && !listFocus"
 			},
 			{
 				"key": "escape",
@@ -908,6 +908,22 @@
 					"command": "imageCarousel.cancelMarkUp"
 				},
 				"when": "kb-macro.active && imageCarouselMarkingUp"
+			},
+			{
+				"key": "escape",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "modelRouterForm.keepChanges"
+				},
+				"when": "kb-macro.active && modelRouterFormChanged"
+			},
+			{
+				"key": "escape",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "sessions.workspaceEditor.hideColors"
+				},
+				"when": "kb-macro.active && sessionWorkspaceEditorColorsVisible"
 			},
 			{
 				"key": "escape",
@@ -9256,15 +9272,6 @@
 					"command": "workbench.action.chat.previousFileTree"
 				},
 				"when": "kb-macro.active && chatIsEnabled && inChat"
-			},
-			{
-				"key": "ctrl+shift+alt+m",
-				"mac": "shift+alt+cmd+m",
-				"command": "kb-macro.wrap",
-				"args": {
-					"command": "workbench.action.chat.toggleAgentsMode"
-				},
-				"when": "kb-macro.active && chatAgentsModeActive || kb-macro.active && chatCanEnterAgentsMode && chatIsEnabled"
 			},
 			{
 				"key": "ctrl+w",
