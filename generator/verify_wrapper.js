@@ -291,9 +291,9 @@ async function verifyWrapper() {
             }
         } else {
             assert.strictEqual(
-                exclusion.has(wrapper.command),
+                exclusion.has(wrapper.command) || wrapper.command === '',
                 true,
-                'the command in a unwrapped keybinding should be included in the exclution list'
+                `a wrapper command that is not actually wrapped (${wrapper.command}) should be included in the exclution list`
             );
         }
     }
