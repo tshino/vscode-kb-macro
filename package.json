@@ -398,14 +398,6 @@
 				"key": "escape",
 				"command": "kb-macro.wrap",
 				"args": {
-					"command": "chat.models.action.clearSearchResults"
-				},
-				"when": "kb-macro.active && isWindows && inModelsEditor && inModelsSearch"
-			},
-			{
-				"key": "escape",
-				"command": "kb-macro.wrap",
-				"args": {
 					"command": "closeBreakpointWidget"
 				},
 				"when": "kb-macro.active && breakpointWidgetVisible && textInputFocus"
@@ -616,6 +608,15 @@
 				"key": "escape",
 				"command": "kb-macro.wrap",
 				"args": {
+					"command": "editor.action.inlineSuggest.hide",
+					"record": "side-effect"
+				},
+				"when": "kb-macro.active && inChatInput && inlineEditIsVisible || kb-macro.active && inChatInput && inlineSuggestionVisible"
+			},
+			{
+				"key": "escape",
+				"command": "kb-macro.wrap",
+				"args": {
 					"command": "hideSuggestWidget",
 					"record": "side-effect"
 				},
@@ -761,6 +762,14 @@
 				"key": "escape",
 				"command": "kb-macro.wrap",
 				"args": {
+					"command": "workbench.action.chat.dismissSuggestedRequest"
+				},
+				"when": "kb-macro.active && chatSessionHasSuggestedRequest && inChatInput && !chatInputHasText && !chatSessionCurrentlyEditing && !chatSessionCurrentlyEditingInput && !inlineSuggestionVisible && !suggestWidgetVisible"
+			},
+			{
+				"key": "escape",
+				"command": "kb-macro.wrap",
+				"args": {
 					"command": "workbench.action.chat.hideFind"
 				},
 				"when": "kb-macro.active && chatFindInputFocused && chatFindWidgetVisible && inChat || kb-macro.active && chatFindWidgetFocused && chatFindWidgetVisible && inChat"
@@ -900,6 +909,11 @@
 					"command": "workbench.action.closeModalEditor"
 				},
 				"when": "kb-macro.active && editorPartModal && !editorFocus && !inQuickInput && !listFocus"
+			},
+			{
+				"key": "escape",
+				"command": "",
+				"when": "kb-macro.active && appearanceCustomizationHexInputFocus"
 			},
 			{
 				"key": "escape",
@@ -3551,6 +3565,14 @@
 					"record": "side-effect"
 				},
 				"when": "kb-macro.active && inlineEditIsVisible && tabShouldAcceptInlineEdit && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || kb-macro.active && inlineEditIsVisible && inlineSuggestionVisible && tabShouldAcceptInlineEdit && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || kb-macro.active && inlineSuggestionHasIndentationLessThanTabSize && inlineSuggestionVisible && !editor.hasSelection && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || kb-macro.active && inlineEditIsVisible && inlineSuggestionHasIndentationLessThanTabSize && inlineSuggestionVisible && !editor.hasSelection && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible"
+			},
+			{
+				"key": "tab",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "workbench.action.chat.takeSuggestedRequestIntoInput"
+				},
+				"when": "kb-macro.active && chatSessionHasSuggestedRequest && inChatInput && !chatInputHasSendableContent && !chatInputHasText && !chatSessionCurrentlyEditing && !chatSessionCurrentlyEditingInput && !editorTabMovesFocus && !inlineSuggestionVisible && !suggestWidgetVisible"
 			},
 			{
 				"key": "tab",
@@ -6734,6 +6756,15 @@
 			},
 			{
 				"key": "ctrl+.",
+				"mac": "cmd+.",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.openInsertMenu"
+				},
+				"when": "kb-macro.active && markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
+			},
+			{
+				"key": "ctrl+.",
 				"command": "acceptSelectedCodeAction",
 				"when": "kb-macro.active && codeActionMenuVisible",
 				"mac": "cmd+."
@@ -7188,6 +7219,15 @@
 					"command": "workbench.action.chat.toggleSpeechToText"
 				},
 				"when": "kb-macro.active && chatIsEnabled && chatSpeechToTextConfigured && inChatInput && !chatTranscriptProgressActive && !editorFocus && !notebookEditorFocused"
+			},
+			{
+				"key": "ctrl+i",
+				"mac": "cmd+i",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleItalic"
+				},
+				"when": "kb-macro.active && markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
 			},
 			{
 				"key": "ctrl+i",
@@ -9849,15 +9889,6 @@
 				"when": "kb-macro.active && accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || kb-macro.active && accessibleViewGoToSymbolSupported && accessibleViewIsShown"
 			},
 			{
-				"key": "ctrl+shift+o",
-				"mac": "shift+cmd+o",
-				"command": "kb-macro.wrap",
-				"args": {
-					"command": "pdfPreview.goToSection"
-				},
-				"when": "kb-macro.active && editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'"
-			},
-			{
 				"key": "ctrl+k enter",
 				"mac": "cmd+k enter",
 				"command": "kb-macro.wrap",
@@ -11016,6 +11047,15 @@
 				"when": "kb-macro.active && !isMac && false"
 			},
 			{
+				"key": "ctrl+b",
+				"mac": "cmd+b",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleBold"
+				},
+				"when": "kb-macro.active && markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
+			},
+			{
 				"key": "ctrl+k z",
 				"mac": "cmd+k z",
 				"command": "kb-macro.wrap",
@@ -11364,6 +11404,14 @@
 				"when": "kb-macro.active && !isMac && false"
 			},
 			{
+				"key": "alt+insert",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.openInsertMenu"
+				},
+				"when": "kb-macro.active && markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
+			},
+			{
 				"key": "ctrl+end",
 				"command": "kb-macro.wrap",
 				"args": {
@@ -11621,6 +11669,14 @@
 				"when": "kb-macro.active && isMac && false"
 			},
 			{
+				"key": "ctrl+.",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.openInsertMenu"
+				},
+				"when": "kb-macro.active && isMac && false"
+			},
+			{
 				"key": "ctrl+alt+backspace",
 				"command": "kb-macro.wrap",
 				"args": {
@@ -11691,6 +11747,14 @@
 					"command": "markdown.editor.deleteLeft"
 				},
 				"when": "kb-macro.active && isMac && markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
+			},
+			{
+				"key": "ctrl+i",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleItalic"
+				},
+				"when": "kb-macro.active && isMac && false"
 			},
 			{
 				"key": "ctrl+k ctrl+alt+c",
@@ -12204,6 +12268,14 @@
 				"when": "kb-macro.active && isMac && markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
 			},
 			{
+				"key": "ctrl+b",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleBold"
+				},
+				"when": "kb-macro.active && isMac && false"
+			},
+			{
 				"key": "ctrl+shift+-",
 				"command": "kb-macro.wrap",
 				"args": {
@@ -12380,6 +12452,22 @@
 				"when": "kb-macro.active && false"
 			},
 			{
+				"key": "win+b",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleBold"
+				},
+				"when": "kb-macro.active && false"
+			},
+			{
+				"key": "win+i",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleItalic"
+				},
+				"when": "kb-macro.active && false"
+			},
+			{
 				"key": "win+e",
 				"command": "kb-macro.wrap",
 				"args": {
@@ -12408,6 +12496,14 @@
 				"command": "kb-macro.wrap",
 				"args": {
 					"command": "markdown.editor.insertParagraph"
+				},
+				"when": "kb-macro.active && false"
+			},
+			{
+				"key": "win+.",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.openInsertMenu"
 				},
 				"when": "kb-macro.active && false"
 			},
@@ -12708,6 +12804,22 @@
 				"when": "kb-macro.active && false"
 			},
 			{
+				"key": "meta+b",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleBold"
+				},
+				"when": "kb-macro.active && false"
+			},
+			{
+				"key": "meta+i",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.toggleItalic"
+				},
+				"when": "kb-macro.active && false"
+			},
+			{
 				"key": "meta+e",
 				"command": "kb-macro.wrap",
 				"args": {
@@ -12728,6 +12840,14 @@
 				"command": "kb-macro.wrap",
 				"args": {
 					"command": "markdown.editor.redo"
+				},
+				"when": "kb-macro.active && false"
+			},
+			{
+				"key": "meta+.",
+				"command": "kb-macro.wrap",
+				"args": {
+					"command": "markdown.editor.openInsertMenu"
 				},
 				"when": "kb-macro.active && false"
 			},

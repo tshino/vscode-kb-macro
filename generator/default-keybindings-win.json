@@ -1,4 +1,4 @@
-// Default Keybindings of Visual Studio Code 1.150.0 for Windows
+// Default Keybindings of Visual Studio Code 1.151.1 for Windows
 // Override key bindings by placing them into your key bindings file.
 [
 { "key": "escape escape",         "command": "workbench.action.exitZenMode",
@@ -154,8 +154,6 @@
                                      "when": "chatCursorAtTop && inChatInput && !quickChatHasFocus" },
 { "key": "ctrl+up",               "command": "chat.action.focus",
                                      "when": "inChatInput && isLinux && !quickChatHasFocus || inChatInput && isWindows && !quickChatHasFocus" },
-{ "key": "escape",                "command": "chat.models.action.clearSearchResults",
-                                     "when": "inModelsEditor && inModelsSearch" },
 { "key": "shift+escape",          "command": "closeBreakpointWidget",
                                      "when": "breakpointWidgetVisible && textInputFocus" },
 { "key": "escape",                "command": "closeBreakpointWidget",
@@ -656,6 +654,8 @@
                                      "when": "acceptSuggestionOnEnter && suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && suggestionMakesTextEdit && textInputFocus" },
 { "key": "escape",                "command": "editor.action.inlineSuggest.hide",
                                      "when": "editorTextFocus && inlineEditIsVisible || editorTextFocus && inlineSuggestionVisible" },
+{ "key": "escape",                "command": "editor.action.inlineSuggest.hide",
+                                     "when": "inChatInput && inlineEditIsVisible || inChatInput && inlineSuggestionVisible" },
 { "key": "ctrl+i",                "command": "focusSuggestion",
                                      "when": "suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion" },
 { "key": "ctrl+space",            "command": "focusSuggestion",
@@ -1297,6 +1297,8 @@
                                      "when": "chatIsEnabled && config.chat.appWindowScreenshots.enabled" },
 { "key": "alt+backspace",         "command": "workbench.action.chat.cancel",
                                      "when": "chatSessionHasActiveRequest && !chatRemoteJobCreating || chatTranscriptProgressActive && !chatRemoteJobCreating" },
+{ "key": "escape",                "command": "workbench.action.chat.dismissSuggestedRequest",
+                                     "when": "chatSessionHasSuggestedRequest && inChatInput && !chatInputHasText && !chatSessionCurrentlyEditing && !chatSessionCurrentlyEditingInput && !inlineSuggestionVisible && !suggestWidgetVisible" },
 { "key": "enter",                 "command": "workbench.action.chat.editRequests",
                                      "when": "inChat && !chatIsReadonly && !editorHoverFocused && !textInputFocus" },
 { "key": "ctrl+f",                "command": "workbench.action.chat.find",
@@ -1363,6 +1365,8 @@
                                      "when": "chatIsEnabled && hasSpeechProvider && inChatInput && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress || chatIsEnabled && hasSpeechProvider && inlineChatFocused && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress" },
 { "key": "ctrl+i",                "command": "workbench.action.chat.stopListeningAndSubmit",
                                      "when": "inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view'" },
+{ "key": "tab",                   "command": "workbench.action.chat.takeSuggestedRequestIntoInput",
+                                     "when": "chatSessionHasSuggestedRequest && inChatInput && !chatInputHasSendableContent && !chatInputHasText && !chatSessionCurrentlyEditing && !chatSessionCurrentlyEditingInput && !editorTabMovesFocus && !inlineSuggestionVisible && !suggestWidgetVisible" },
 { "key": "alt+c",                 "command": "workbench.action.chat.toggleFindCaseSensitive",
                                      "when": "chatFindWidgetVisible" },
 { "key": "alt+r",                 "command": "workbench.action.chat.toggleFindRegex",
@@ -2013,6 +2017,8 @@
                                      "when": "editorPartModal && editorPartModalNavigation" },
 { "key": "alt+up",                "command": "workbench.action.navigateModalEditorPrevious",
                                      "when": "editorPartModal && editorPartModalNavigation" },
+{ "key": "escape",                "command": "",
+                                     "when": "appearanceCustomizationHexInputFocus" },
 { "key": "escape",                "command": "imageCarousel.cancelMarkUp",
                                      "when": "imageCarouselMarkingUp" },
 { "key": "escape",                "command": "modelRouterForm.keepChanges",
@@ -2149,8 +2155,6 @@
                                      "when": "editorHasCallHierarchyProvider" },
 { "key": "ctrl+b",                "command": "markdown.editor.cursorLeft",
                                      "when": "false" },
-{ "key": "ctrl+shift+o",          "command": "pdfPreview.goToSection",
-                                     "when": "editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'" },
 { "key": "left",                  "command": "markdown.editor.cursorLeft",
                                      "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
 { "key": "ctrl+f",                "command": "markdown.editor.cursorRight",
@@ -2283,6 +2287,14 @@
                                      "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
 { "key": "ctrl+j",                "command": "markdown.editor.joinLines",
                                      "when": "false" },
+{ "key": "win+b",                 "command": "markdown.editor.toggleBold",
+                                     "when": "false" },
+{ "key": "ctrl+b",                "command": "markdown.editor.toggleBold",
+                                     "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
+{ "key": "win+i",                 "command": "markdown.editor.toggleItalic",
+                                     "when": "false" },
+{ "key": "ctrl+i",                "command": "markdown.editor.toggleItalic",
+                                     "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
 { "key": "win+e",                 "command": "markdown.editor.toggleLocked",
                                      "when": "false" },
 { "key": "win+z",                 "command": "markdown.editor.undo",
@@ -2302,6 +2314,12 @@
 { "key": "win+enter",             "command": "markdown.editor.insertParagraph",
                                      "when": "false" },
 { "key": "ctrl+enter",            "command": "markdown.editor.insertParagraph",
+                                     "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
+{ "key": "win+.",                 "command": "markdown.editor.openInsertMenu",
+                                     "when": "false" },
+{ "key": "ctrl+.",                "command": "markdown.editor.openInsertMenu",
+                                     "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
+{ "key": "alt+insert",            "command": "markdown.editor.openInsertMenu",
                                      "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'" },
 { "key": "ctrl+enter",            "command": "workbench.action.chat.applyInEditor",
                                      "when": "accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat && !inChatInput" },
@@ -2429,6 +2447,8 @@
 // - chat.internal.explain
 // - chat.internal.fix
 // - chat.internal.review
+// - chat.models.action.clearSearchResults
+// - chat.nextActionPrediction.openSettings
 // - chat.openFileSnapshot
 // - chat.openFileUpdatedBySnapshot
 // - chat.pet.blobby
@@ -3030,6 +3050,8 @@
 // - markdown.editor.table.insertColumnRight
 // - markdown.editor.table.insertRowAbove
 // - markdown.editor.table.insertRowBelow
+// - markdown.editor.toggleInlineCode
+// - markdown.editor.toggleLink
 // - markdown.editor.toggleTabFocus
 // - markdown.editor.zoomIn
 // - markdown.editor.zoomOut
@@ -3205,7 +3227,7 @@
 // - outline.sortByPosition
 // - outline.toggleVisibility
 // - paste
-// - pdfPreview.saveAs
+// - pdfPreview.goToSection
 // - pdfPreview.selectZoom
 // - pdfPreview.zoomIn
 // - pdfPreview.zoomOut
@@ -3310,6 +3332,7 @@
 // - sessions.ports.copyAddress
 // - sessions.ports.forward
 // - sessions.ports.openInBrowser
+// - sessions.ports.openSandboxDesktop
 // - sessions.ports.refresh
 // - sessions.ports.stopForwarding
 // - sessions.shareThisComputerAsGitHubEnvironment
@@ -3489,7 +3512,6 @@
 // - workbench.action.browser.setUserAgent
 // - workbench.action.browser.toggleDeviceEmulation
 // - workbench.action.browser.toggleMobileEmulation
-// - workbench.action.chat.addDecisionToModelRoute
 // - workbench.action.chat.addDynamicVariable
 // - workbench.action.chat.addPluginMarketplace
 // - workbench.action.chat.addToChatAction
@@ -3550,10 +3572,13 @@
 // - workbench.action.chat.disableRemoteByokNotification
 // - workbench.action.chat.disableTips
 // - workbench.action.chat.discardCompareEdits
+// - workbench.action.chat.discardSuggestedRequest
+// - workbench.action.chat.discardSuggestedRequestWithReason
 // - workbench.action.chat.dismissTip
 // - workbench.action.chat.dismissTipToolbar
 // - workbench.action.chat.editDecisionModelRouter
 // - workbench.action.chat.editPendingRequest
+// - workbench.action.chat.editSuggestedRequest
 // - workbench.action.chat.editToolApproval
 // - workbench.action.chat.executeHandoff
 // - workbench.action.chat.export
@@ -3634,6 +3659,7 @@
 // - workbench.action.chat.openInEditor
 // - workbench.action.chat.openInNewWindow
 // - workbench.action.chat.openInSidebar
+// - workbench.action.chat.openLevelUp
 // - workbench.action.chat.openLinkWith
 // - workbench.action.chat.openModelFeedbackSurvey
 // - workbench.action.chat.openModelRoutersFolder
@@ -3663,6 +3689,7 @@
 // - workbench.action.chat.planAwareness.useCopilotFromCustomization
 // - workbench.action.chat.previousTip
 // - workbench.action.chat.profileAgentHost
+// - workbench.action.chat.queueSuggestedRequest
 // - workbench.action.chat.quickVoiceChat
 // - workbench.action.chat.readChatResponseAloud
 // - workbench.action.chat.redoEdit
@@ -3690,6 +3717,7 @@
 // - workbench.action.chat.sendPendingImmediately
 // - workbench.action.chat.setAgentSessionsOrientationSideBySide
 // - workbench.action.chat.setAgentSessionsOrientationStacked
+// - workbench.action.chat.showAgentsWindowEntryPoint
 // - workbench.action.chat.showChatIn.chatArea
 // - workbench.action.chat.showChatIn.chatPanel
 // - workbench.action.chat.showChatIn.editorArea
@@ -3703,6 +3731,7 @@
 // - workbench.action.chat.speechToTextPreparing
 // - workbench.action.chat.startOver
 // - workbench.action.chat.startParameterizedPrompt
+// - workbench.action.chat.steerWithSuggestedRequest
 // - workbench.action.chat.stopAgentHostProfile
 // - workbench.action.chat.switchToNextModel
 // - workbench.action.chat.switchToNextPinnedModel
@@ -3719,6 +3748,7 @@
 // - workbench.action.chat.triggerSetupForceSignIn
 // - workbench.action.chat.triggerSetupFromAccounts
 // - workbench.action.chat.triggerSetupSupportAnonymousAction
+// - workbench.action.chat.tuneDecisionModelRouter
 // - workbench.action.chat.turnOnComputerUse
 // - workbench.action.chat.undoEdit
 // - workbench.action.chat.upgradePlan
@@ -4130,6 +4160,7 @@
 // - workbench.action.switchFolderLocation
 // - workbench.action.switchLayout
 // - workbench.action.switchToDefaultLayout
+// - workbench.action.switchToLayout.default
 // - workbench.action.switchToMainWindow
 // - workbench.action.switchWindow
 // - workbench.action.syncAccountPolicy
@@ -4581,6 +4612,8 @@
 // - workbench.scm.repositories.resetViewLocation
 // - workbench.scm.resetViewLocation
 // - workbench.scm.toggleVisibility
+// - workbench.testing.action.addTestResultToChat
+// - workbench.testing.action.fixTestFailureInChat
 // - workbench.trust.configure
 // - workbench.trust.manage
 // - workbench.userData.actions.cancelTurnOn
