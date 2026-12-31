@@ -56,6 +56,12 @@ function activate(context) {
     registerCommand('startRecording', keyboardMacro.startRecording);
     registerCommand('cancelRecording', keyboardMacro.cancelRecording);
     registerCommand('finishRecording', keyboardMacro.finishRecording);
+    registerCommand('finishRecordingFromStatusBar', function() {
+        keyboardMacro.finishRecording();
+        if (vscode.window.activeTextEditor) {
+            return vscode.commands.executeCommand('workbench.action.focusActiveEditorGroup');
+        }
+    });
     registerCommand('copyMacroAsKeybinding', keyboardMacro.copyMacroAsKeybinding);
     registerCommand('playback', keyboardMacro.playback);
     registerCommand('abortPlayback', keyboardMacro.abortPlayback);
@@ -69,7 +75,8 @@ function activate(context) {
     const modeIndicator = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 110);
     modeIndicator.text = "REC";
     modeIndicator.name = "Keyboard Macro Recording State";
-    modeIndicator.tooltip = "Keyboard macro recording is ongoing!";
+    modeIndicator.tooltip = "Click to finish recording the keyboard macro";
+    modeIndicator.command = CommandPrefix + 'finishRecordingFromStatusBar';
     context.subscriptions.push(modeIndicator);
 
     addEventListener(

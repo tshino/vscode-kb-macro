@@ -9,6 +9,8 @@ With this Visual Studio Code extension, you can record and playback your keyboar
     Ctrl+Alt+P : Playback
 ```
 
+You can also click **REC** in the status bar to finish recording and keep the macro for playback.
+
 **IMPORTANT NOTE**
   - If you are using a keymap extension or any other kind of extension that has keyboard shortcuts or you have custom keybindings in your `keybindings.json`, you will need some additional work to enable them to be recorded. See the sections below.
 
